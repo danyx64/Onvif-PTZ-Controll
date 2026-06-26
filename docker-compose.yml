@@ -1,0 +1,22 @@
+# Dashboard ZimaOS: http://IP_DEL_TUO_ZIMA:3000
+# Backend e go2rtc comunicano solo dentro il container.
+services:
+  onvif-ptz-dashboard:
+    image: danyx64/onvif-ptz-dashboard:latest
+    pull_policy: always
+    container_name: onvif-ptz-dashboard
+    environment:
+      AUTH_ENABLED: "false"
+      DATABASE_URL: sqlite:////data/onvif_dashboard.db
+      GO2RTC_CONFIG_DIR: /config
+      GO2RTC_API_URL: http://127.0.0.1:1984
+      # Modalita a porta singola. WebRTC puro richiede anche 8555 TCP/UDP esposta.
+      GO2RTC_STREAM_MODE: mse
+      SEED_EXAMPLE_CAMERAS: "true"
+      LOG_LEVEL: INFO
+    volumes:
+      - /DATA/AppData/onvif-ptz-dashboard/data:/data
+      - /DATA/AppData/onvif-ptz-dashboard/go2rtc:/config
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
